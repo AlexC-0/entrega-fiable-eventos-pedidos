@@ -2,7 +2,7 @@
   "name": "entrega-fiable-eventos-pedidos",
   "version": "0.1.0",
   "private": true,
-  "description": "Proyecto 03 de CHAMBA DIARIA: recepción y entrega fiable de eventos de pedidos.",
+  "description": "Recibe y persiste eventos de pedidos, los entrega por HTTP con reintentos y permite consultar el resultado.",
   "type": "module",
   "engines": {
     "node": ">=24.13.0 <25",

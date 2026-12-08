@@ -1,33 +1,49 @@
-# Continuidad — Encargo 05
+# Decisión de cola: PostgreSQL propio
 
-El Encargo 04 está publicado en 522ca4113bcb4a738481a3d117e0490b3950d4bd.
-La cola propia se conserva. Se añade trabajador, receptor independiente y
+El producto usa una cola propia PostgreSQL para conservar eventos, pendientes e
+historial sin purga automática y aplicar seis intentos con la política temporal
+requerida. El experimento pg-boss 12.38.2 probó atomicidad y recuperación, pero
+F2 demostró que sus opciones públicas evaluadas no conservaban indefinidamente
+los pendientes con supervisión normal. Su backoff tampoco coincidía con las bases
+5/10/20/40/80 s más jitter 0–20 %. Esos requisitos motivaron la cola propia.
+
+La evidencia de cada alternativa se conserva por separado: pg-boss obtuvo 9/9
+casos de cola y 1/1 de configuración; el núcleo propio obtuvo 20/20. Las pruebas
+posteriores del producto incorporaron recepción, entrega y operación hasta los
+74 casos de V1, acreditados para 5dc65b4 por la CI 43425880532. Son resultados
+históricos, no ejecuciones de este mantenimiento. [Resultados](STATUS.md).
+
+## Integración del trabajador y receptor
+
+La recepción HTTP está publicada en 522ca4113bcb4a738481a3d117e0490b3950d4bd.
+La cola propia se conserva. La entrega HTTP añadió trabajador, receptor independiente y
 migración 002 para diagnósticos atómicos; 001 permanece intacta.
+El catálogo vigente incluye también 003, el índice de listado.
 El migrador y /listo comparten catálogo vigente, sin cuenta fija de versiones.
 Detalles actuales en [ENTREGA](ENTREGA.md). El texto siguiente conserva el
-registro histórico de los encargos anteriores.
+registro histórico de la evaluación y adopción de cola.
 
 ---
 
-# Continuidad — Encargo 04
+## Histórico: recepción HTTP sobre el núcleo
 
-El Encargo 03 está publicado en
+El núcleo persistente está publicado en
 [1ef64e8](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/1ef64e872453875811111fda8840bd63193ef5c3).
-La decisión de cola propia se conserva. Este encargo añade recepción y consulta
+La decisión de cola propia se conserva. La capa HTTP añadió recepción y consulta
 [HTTP autenticadas](HTTP.md) sobre registrar(), sin otro motor ni envíos externos.
-La próxima fase será trabajador HTTP y receptor idempotente.
+El siguiente paso previsto entonces era el trabajador HTTP y el receptor idempotente.
 
-El registro siguiente conserva la decisión y el estado de sus encargos anteriores.
+El registro siguiente conserva la decisión y el estado histórico de la evaluación.
 
 ---
 
-# Decisión vigente — cola propia PostgreSQL
+## Histórico: adopción y pruebas del núcleo propio
 
 13 de noviembre de 2026. **Decisión: implementar y probar el núcleo persistente
 de una cola mínima propia**, conservando pendientes e historial sin purga.
-El Encargo 02 está publicado en
+La evaluación de pg-boss está publicada en
 [ca1740b](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/ca1740b0c515354250f54abf7213c91fff5a7b9a),
-verificado contra origin/main y consulta remota al iniciar este trabajo.
+con referencia de partida contrastada entonces con origin/main y consulta remota.
 
 Se mantiene la conservación sin purga automática de eventos, entregas e historial
 y el presupuesto de seis reservas totales. La evaluación anterior demostró que las
@@ -42,8 +58,9 @@ No se acepta una retención finita ni la fórmula diferente del experimento.
 Se asume mantener migraciones, bloqueos, recuperación, índices, backoff, futuras
 operaciones de supervisión y capacidad de almacenamiento creciente sin purga.
 La biblioteca deja de aportar esa implementación; estos costes no desaparecen por
-haber probado el núcleo. Faltan carga, permisos mínimos permanentes, observabilidad,
-HTTP y deduplicación del efecto en el receptor.
+haber probado el núcleo. En el alcance inicial faltaban carga, permisos mínimos permanentes,
+observabilidad, HTTP y deduplicación del efecto en el receptor. La API y el receptor
+actuales están documentados en [HTTP](HTTP.md) y [ENTREGA](ENTREGA.md).
 
 pg-boss 12.38.2 permanece solo como devDependency del experimento reproducible.
 El núcleo importa pg 8.23.1 como dependencia de ejecución. No hay dos mecanismos
@@ -51,21 +68,21 @@ sobre los mismos eventos. No se ejecutó de nuevo la evaluación histórica.
 
 Alcance implementado: [modelo, operaciones y límites](NUCLEO-COLA.md).
 La reserva inicial dura 30 s y se valida con reloj PostgreSQL después de adquirir
-el bloqueo. Los 5 s de timeout HTTP quedan propuestos para el futuro envío.
+el bloqueo. En esa fase, los 5 s de timeout HTTP quedaban propuestos para el futuro envío.
 El perfil reducido de pruebas conserva estados y seis intentos.
-Sin API, receptor, trabajador continuo, purga, reintento manual, prioridades,
+En esa fase no había API, receptor, trabajador continuo, purga, reintento manual, prioridades,
 múltiples destinos, orden garantizado, despliegue ni CI nueva.
-Próximo paso: recepción HTTP autenticada, mediante otro encargo.
+Siguiente paso previsto entonces: recepción HTTP autenticada.
 
 ---
 
-## Histórico técnico del Encargo 02
+## Histórico: evaluación ejecutable de pg-boss
 
 El texto siguiente registra la decisión pendiente al cerrar aquel experimento.
 La elección pendiente de aquel momento queda resuelta por la decisión
-vigente anterior; sus resultados siguen perteneciendo al Encargo 02.
+anterior; sus resultados siguen perteneciendo exclusivamente al experimento pg-boss.
 
-# Decisión de cola — evaluación del Encargo 02
+### Resultado de la evaluación
 
 13 de noviembre de 2026. **pg-boss 12.38.2 evaluado; adopción pendiente.**
 La base usada fue PostgreSQL portátil 18.7, después del fallo de Docker/WSL.
@@ -160,13 +177,13 @@ transaccional de su efecto. No existe garantía universal exactamente una vez.
 
 ---
 
-## Histórico: propuesta del Encargo 01
+## Histórico: propuesta inicial de evaluación
 
 El texto siguiente se conserva como contexto de la evaluación inicial.
 Sus frases sobre instalación o pruebas pendientes describen aquella entrega,
 no el estado vigente.
 
-# Decisión de cola — propuesta pendiente
+### Recomendación inicial, anterior a las pruebas
 
 Fecha de consulta: 13 de noviembre de 2026.
 **Recomendación provisional: evaluar primero pg-boss 12.38.2 sobre PostgreSQL 18.**
@@ -307,8 +324,8 @@ de una cola propia más pequeña. No construir ambas.
 
 ## Próxima comprobación técnica delimitada
 
-Requiere otro encargo: instalar temporalmente las dependencias elegidas y preparar
-PostgreSQL 18 exclusivo del Proyecto 03, sin usar instalaciones privadas de otros
+La comprobación propuesta requería instalar temporalmente las dependencias elegidas y preparar
+PostgreSQL 18 exclusivo de este repositorio, sin usar instalaciones privadas de otros
 proyectos. Base propuesta de pruebas: entrega_fiable_eventos_pedidos_test.
 Exigir TEST_DATABASE_URL y current_database() antes de preparar o limpiar.
 Cada ejecución crea esquemas propios de negocio/cola y cierra todos los recursos

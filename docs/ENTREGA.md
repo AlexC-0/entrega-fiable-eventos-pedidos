@@ -1,4 +1,4 @@
-# Trabajador HTTP y receptor idempotente — Encargo 05
+# Trabajador HTTP y receptor idempotente
 
 El trabajador y el receptor son procesos independientes de la API.
 Usan exclusivamente PostgreSQL propio; pg-boss no participa.
@@ -122,7 +122,7 @@ de exactamente una vez para servicios externos.
 ## Catálogos, roles y configuración
 
 La migración 001 publicada del emisor no cambia.
-[queueMigrations](../src/persistence/catalog.ts) reúne 001, 002 y 003 (índice de listado añadido en Encargo 06).
+[queueMigrations](../src/persistence/catalog.ts) reúne 001, 002 y 003 (índice de listado).
 El migrador y EventStore.ready()/GET /listo usan ese mismo catálogo y sus hashes,
 sin mantener otra cuenta fija de versiones.
 El [catálogo del receptor](../src/receiver/migrations.ts) contiene su propia versión 1.
@@ -130,7 +130,7 @@ El proceso nunca migra al arrancar.
 
 | Rol | Base y permisos |
 | --- | --- |
-| p03_api | Emisor; permisos previos de recepción/consulta más SELECT de intento mediante db:migrate (Encargo 06) |
+| p03_api | Emisor; permisos de recepción/consulta más SELECT de intento mediante db:migrate |
 | p03_migracion | Propietario/migrador del emisor |
 | p03_trabajador | Emisor; SELECT de evento/entrega/intento/migracion, UPDATE de entrega/intento, INSERT de intento |
 | p03_receptor | Base receptor; SELECT de procesado/preparacion/migracion, INSERT de procesado/preparacion |
@@ -163,6 +163,7 @@ en entrega_fiable_eventos_pedidos_test. Nunca limpia desarrollo.
 Cierra procesos, HTTP, temporizadores y pools antes de borrar solo esos esquemas.
 
 Se distingue entre:
+
 - SIGKILL real del hijo trabajador tras reserva y tras efecto remoto.
 - Corte real de conexión antes de responder, después del COMMIT del receptor.
 - Timeout real de 5 s durante lectura, no solo configuración de AbortSignal.
@@ -172,8 +173,8 @@ Se distingue entre:
 
 No se han probado apagones prolongados, caída del sistema PostgreSQL completo,
 carga, alta disponibilidad, TLS o redes externas. Sin reintento manual, purga,
-frontend, nuevos destinos ni despliegue. El Encargo 06 añade listado/historial
+frontend, nuevos destinos ni despliegue. La API incluye listado/historial
 y CI, cuya ejecución 43425880532 terminó con success sobre 5dc65b4;
 ver [HTTP](HTTP.md), [operación](OPERACION.md) y [CI](CI.md).
 [STATUS](STATUS.md) diferencia resultados locales históricos, evidencia remota
-y comprobaciones documentales del Encargo 07. No se atribuyen a futuros commits.
+y comprobaciones del cierre documental. No se atribuyen a futuros commits.

@@ -1,6 +1,7 @@
 # Recepción y entrega fiable de eventos de pedidos
 
-Proyecto 03 de CHAMBA DIARIA: `entrega-fiable-eventos-pedidos`.
+Recibe y persiste eventos de pedidos, los entrega por HTTP con reintentos
+y permite consultar su estado y el resultado de cada intento.
 
 **V1 técnicamente completada dentro del alcance local documentado.**
 API autenticada → evento persistido → trabajador HTTP → receptor idempotente →
@@ -18,7 +19,7 @@ arquitectura, decisión de cola, demo, límites y descripción reutilizable.
 
 ## Preparación en PowerShell
 
-Desde `C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos`:
+Desde la raíz del repositorio `entrega-fiable-eventos-pedidos`:
 
 ~~~powershell
 npx --yes --package=npm@11.21.2 npm ci
@@ -45,7 +46,7 @@ No se cambia Docker/WSL ni se instala un servicio.
 | entrega_fiable_eventos_pedidos_receptor | Receptor: deduplicación y preparación ficticia |
 | entrega_fiable_eventos_pedidos_test | Pruebas: esquemas exclusivos y efímeros de ambos participantes |
 
-Las migraciones publicadas 001/002 permanecen intactas. La nueva 003 añade el
+Las migraciones publicadas 001/002 permanecen intactas. La migración 003 añade el
 índice de listado (creado_en, evento_id). db:migrate concede a p03_api únicamente
 SELECT de intento además de sus permisos previos.
 El receptor tiene su catálogo independiente. Los roles ordinarios p03_api,
@@ -132,11 +133,11 @@ npx --yes --package=npm@11.21.2 npm run db:portable -- status
 
 Las suites exigen PostgreSQL real y TEST_DATABASE_URL; test:operations exige además
 TEST_API_DATABASE_URL, preparada por db:query-tests. No omiten casos sin base.
-El nuevo rol p03_api_prueba carece de DDL; recibe tablas solo en esquemas de fixtures.
+El rol p03_api_prueba carece de DDL; recibe tablas solo en esquemas de fixtures.
 Verifican current_database antes de escribir/limpiar y solo eliminan sus esquemas.
 [Catálogo de pruebas](tests/README.md) y [resultados reales](docs/STATUS.md).
 
-## Alcance y continuidad
+## Alcance y documentación
 
 Sin nuevas dependencias: Node 24.13.0, npm 11.21.2, TypeScript 7.0.2,
 Express 5.3.0, pg 8.23.1 y PostgreSQL 18.7.

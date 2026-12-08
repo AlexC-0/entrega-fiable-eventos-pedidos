@@ -1,8 +1,8 @@
-# Pruebas operativas — Encargo 06
+# Catálogo de pruebas del producto y experimento de cola
 
-Resultados actuales: **74 casos distintos correctos** (20 núcleo + 22 HTTP +
+Resultados registrados para V1: **74 casos distintos correctos** (20 núcleo + 22 HTTP +
 21 entrega + 11 operaciones), sin omitidos ni cancelados. [STATUS](../docs/STATUS.md).
-Se conserva el catálogo histórico completo más abajo; sus cifras describen cada encargo.
+Se conserva el catálogo histórico completo más abajo; sus cifras describen el alcance de cada implementación.
 
 test:operations exige TEST_DATABASE_URL y TEST_API_DATABASE_URL, PostgreSQL real,
 base entrega_fiable_eventos_pedidos_test y rol API p03_api_prueba.
@@ -33,7 +33,7 @@ no simula una transacción de larga duración. Nunca se limpia desarrollo.
 
 ---
 
-# Verificación vigente — Encargo 05
+## Catálogo de entrega HTTP y receptor
 
 Suites: test:core (20), test:http (22), test:delivery (21): **63 casos distintos**.
 Sin dependencias añadidas ni repetición del experimento pg-boss.
@@ -92,16 +92,16 @@ No se han probado cargas, redes externas o tolerancia a apagones prolongados.
 
 ---
 
-## Histórico del Encargo 04
+## Histórico: incorporación de la recepción HTTP
 
-Se conserva íntegro el registro anterior. El catálogo de núcleo/API sigue vigente;
+Se conserva el registro técnico anterior. El catálogo de núcleo/API sigue vigente;
 sus referencias a un trabajador futuro corresponden a aquella entrega.
 
-# Verificación vigente — recepción HTTP y núcleo PostgreSQL
+### Alcance de recepción HTTP y núcleo PostgreSQL
 
-El Encargo 04 conserva test:core (20 casos) y añade test:http (22 casos).
+La recepción HTTP conserva test:core (20 casos) y añade test:http (22 casos).
 Usar npm 11.21.2 y seguir [README](../README.md): ci, PostgreSQL propio,
-typecheck, build, test:core y test:http. No repetir test:queue para esta entrega.
+typecheck, build, test:core y test:http. El experimento test:queue se reproduce por separado del producto.
 Las suites fallan explícitamente sin TEST_DATABASE_URL o sin PostgreSQL real.
 
 ## Casos HTTP
@@ -141,7 +141,7 @@ No se borra desarrollo ni se alteran credenciales de la API de desarrollo.
 El caso 14 usa un bloqueo asesor y un trigger DEFERRABLE INITIALLY DEFERRED
 sobre la entrega del fixture. La consulta externa no ve el evento y HTTP no responde
 hasta liberar el COMMIT. No es un mock de registrar().
-El caso 17 cierra e inicia procesos hijos reales; en este encargo se prueba reinicio
+El caso 17 cierra e inicia procesos hijos reales; se prueba reinicio
 ordenado de la API. Las muertes abruptas del trabajador siguen en test:core.
 El caso 16 provoca conexión rechazada a un puerto local libre; no detiene el cluster
 compartido durante la suite.
@@ -153,12 +153,12 @@ Resultados de la ejecución y demostración con rol restringido en [STATUS](../d
 
 ---
 
-## Registro del Encargo 03 y su catálogo de núcleo
+## Catálogo del núcleo persistente
 
 Se conserva debajo el registro anterior. Sus afirmaciones sobre ausencia de HTTP
 describen el alcance de aquella entrega; el catálogo de test:core sigue vigente.
 
-# Pruebas del núcleo propio — Encargo 03
+### Pruebas del núcleo propio
 
 Código: [tests/core/queue.test.ts](core/queue.test.ts).
 Reproducción desde la raíz con los comandos de [README](../README.md):
@@ -215,14 +215,14 @@ no acredita que el receptor futuro deduplique sus efectos.
 
 ---
 
-## Histórico: pruebas de pg-boss del Encargo 02
+## Histórico: pruebas del experimento pg-boss
 
 Se conserva debajo el registro anterior. Para reproducirlo de forma explícita,
 con build y PostgreSQL preparados: test:guards y test:queue, usando npm 11.21.2.
-No se ha repetido en el Encargo 03. Sus expresiones sobre producto o migraciones
+No se repitió al implementar el núcleo propio. Sus expresiones sobre producto o migraciones
 pendientes describen el estado de aquella evaluación.
 
-# Prueba técnica de cola — Encargo 02
+### Prueba técnica de pg-boss
 
 Código: [experiments/cola](../experiments/cola/queue.test.ts).
 Ejecutar desde la raíz los comandos de [README](../README.md), con build previo.

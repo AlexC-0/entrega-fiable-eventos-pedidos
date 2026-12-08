@@ -1,15 +1,15 @@
-# Proyecto 03 — Alcance vigente
+# Recepción y entrega de eventos de pedidos — alcance vigente
 
-El Encargo 05 completó el recorrido local: recepción autenticada, persistencia,
+El recorrido local implementado incluye recepción autenticada, persistencia,
 trabajador HTTP y receptor idempotente con preparación ficticia en base separada.
 Se conservan el [contrato HTTP](HTTP.md), la cola propia y seis intentos totales.
 La política, diagnósticos, permisos y demostración están en [ENTREGA](ENTREGA.md).
 Los reenvíos son posibles; este receptor deduplica su efecto transaccionalmente.
 No se promete entrega universal exactamente una vez.
 
-El Encargo 06 incorporó listado paginado por estado, historial HTTP de intentos,
+El producto incluye listado paginado por estado, historial HTTP de intentos,
 [operación](OPERACION.md), [matriz V1](CRITERIOS-V1.md) y [CI](CI.md).
-El Encargo 07 registra V1 técnicamente completada sobre [5dc65b4](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/5dc65b41ba612493a3a96252f7718ad2a7d5bf3b) y [CI 43425880532: success](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/43425880532).
+V1 está técnicamente completada sobre [5dc65b4](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/5dc65b41ba612493a3a96252f7718ad2a7d5bf3b) y [CI 43425880532: success](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/43425880532).
 Las pruebas y límites se consolidan en la [ficha de cierre](FICHA-V1.md).
 La ejecución de CI corresponde exclusivamente al SHA enlazado; los commits
 posteriores requieren sus propias comprobaciones.
@@ -83,12 +83,12 @@ Separar ejecución de cola, reserva de intento y envío HTTP realmente observado
 
 ## Evolución técnica
 
-Encargo 01: base y propuesta. Encargo 02: experimento pg-boss publicado, conservado
-como histórico. Encargo 03: migraciones y núcleo propio con pruebas PostgreSQL.
+Base inicial y propuesta de cola; evaluación ejecutable de pg-boss conservada
+como histórico; migraciones y núcleo propio con pruebas PostgreSQL.
 La decisión, sus motivos y costes están en [DECISION-COLA](DECISION-COLA.md).
-Encargo 04: recepción HTTP autenticada, consulta individual y entorno de desarrollo
+Recepción HTTP autenticada, consulta individual y entorno de desarrollo
 separado con migración explícita.
-Encargo 05: trabajador independiente y receptor idempotente, migración 002 y
+Trabajador independiente y receptor idempotente, migración 002 y
 pruebas de recuperación, red y efecto único; publicado en f9a427a.
-Encargo 06: consultas, operación y CI; publicado en 5dc65b4, con run 43425880532 success.
-Encargo 07: cierre técnico documentado y evidencias, sin ampliar el producto.
+Consultas, operación y CI: publicados en 5dc65b4, con run 43425880532 success.
+Cierre técnico documentado y evidencias, sin ampliar el producto.

@@ -1,6 +1,7 @@
 # Ficha de cierre V1 — entrega-fiable-eventos-pedidos
 
-Proyecto personal de CHAMBA DIARIA. V1 técnicamente completada para el alcance
+Recepción persistente y entrega HTTP de eventos de pedidos con consulta de resultados.
+V1 técnicamente completada para el alcance
 local acordado sobre [5dc65b4](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/5dc65b41ba612493a3a96252f7718ad2a7d5bf3b), con
 [CI 43425880532 success](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/43425880532). La evidencia de CI pertenece a ese SHA.
 
@@ -89,7 +90,7 @@ terminales ni sirve para eludir deduplicación. Consultas e interpretación en
 
 ## Fuentes y límites del cierre
 
-- Local: STATUS, registro histórico del Encargo 06, 20 núcleo + 22 HTTP +
+- Local: STATUS, registro histórico de consulta operativa y CI, 20 núcleo + 22 HTTP +
   21 entrega + 11 operaciones = 74 pruebas correctas. No se repitieron aquí.
 - Remota: metadatos del run y SHA enlazados arriba, job 131887043716 y logs
   contrastados durante el cierre documental: las mismas cuatro suites, 74/74,

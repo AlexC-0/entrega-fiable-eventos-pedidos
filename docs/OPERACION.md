@@ -1,4 +1,4 @@
-# Consulta y diagnóstico operativo — Encargo 06
+# Consulta y diagnóstico operativo
 
 Esta guía consulta evidencia existente. No recupera reservas ni cambia estados.
 [Contrato HTTP](HTTP.md), [entrega](ENTREGA.md) y [criterios V1](CRITERIOS-V1.md).
@@ -83,7 +83,7 @@ no reinicia el contador ni el presupuesto.
 Conservar UUID, estado, historial, fechas y la inspección del receptor para revisar
 la incidencia. No cambiar eventoId para eludir deduplicación, editar SQL de negocio
 ni reiniciar contadores. V1 no incluye reintento manual o reconciliación que cambie
-terminales. Cualquier decisión de ese tipo requiere un encargo posterior.
+terminales. Cualquier decisión de ese tipo requiere un cambio funcional posterior explícito.
 
 Las consultas no garantizan disponibilidad futura ni orden de entrega. No hay
 frontend, panel, purga o nuevos destinos. V1 está técnicamente completada dentro

@@ -19,6 +19,17 @@ Los 74 resultados locales anteriores se documentan por separado en [STATUS](STAT
 La evidencia pertenece a ese SHA. Los commits posteriores requieren sus propias
 comprobaciones y no se consideran cubiertos por este run.
 
+## Comprobación de la revisión documental
+
+El 8 de diciembre de 2026 se consultó la CI propia de
+[218feb1](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/218feb1ae0daef6f6dcf3e4e3a5ed0f7525e07c2):
+[44539055905](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/44539055905),
+completed / success. El job verificar 135612204843 y sus logs confirman instalación,
+tipos, compilación y 20/22/21/11 casos correctos, sin fallos, cancelados u omitidos.
+Esta evidencia pertenece a 218feb1 y no cubre modificaciones locales posteriores.
+La consulta no ejecutó CI ni suites locales. El cierre técnico original mantiene
+su referencia a 5dc65b4 y al run 43425880532.
+
 ## Configuración publicada
 
 [Workflow](../.github/workflows/ci.yml) para push a main y pull_request.
@@ -49,7 +60,7 @@ No se necesitan .env, .local, PostgreSQL portátil Windows ni credenciales de de
 La ausencia de TEST_DATABASE_URL, TEST_API_DATABASE_URL o PostgreSQL provoca fallo.
 Las suites verifican current_database antes de escribir o limpiar.
 
-## Pasos y revisión histórica del Encargo 06
+## Pasos y validación estática histórica
 
 npm ci y git diff --exit-code -- package-lock.json; typecheck; build; test:core,
 test:http, test:delivery y test:operations, secuencialmente. Sin skip,
@@ -77,8 +88,8 @@ Sin instalación global. No hay shellcheck/pyflakes locales; se desactivaron esa
 integraciones y se revisaron manualmente los comandos y SQL. actionlint final: código 0.
 La primera revisión detectó índices numéricos en ports; se corrigieron a claves de texto.
 
-Al entregar el Encargo 06 estaba preparada y revisada, todavía sin ejecución remota.
+Tras su validación estática, la CI estaba preparada y revisada, todavía sin ejecución remota.
 Esa situación histórica quedó resuelta con el run enlazado al inicio.
 No se instaló ni reparó Docker/WSL ni se ejecutó el SQL de CI contra desarrollo.
-En el Encargo 07 solo se revisan documentos y evidencias existentes; la configuración
+Durante el cierre documental solo se revisaron documentos y evidencias existentes; la configuración
 publicada permanece intacta.

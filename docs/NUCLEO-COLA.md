@@ -1,15 +1,18 @@
-# Continuidad — Encargo 05
+# Núcleo persistente de la cola PostgreSQL
 
-El Encargo 04 está publicado en 522ca4113bcb4a738481a3d117e0490b3950d4bd.
-La cola propia se conserva. Se añade trabajador, receptor independiente y
+La recepción HTTP está publicada en 522ca4113bcb4a738481a3d117e0490b3950d4bd.
+La cola propia se conserva. La entrega HTTP añadió trabajador, receptor independiente y
 migración 002 para diagnósticos atómicos; 001 permanece intacta.
+El catálogo vigente incluye también 003, el índice de listado. El trabajador
+actual recupera reservas al arrancar y periódicamente; el receptor deduplica su
+preparación en una transacción independiente. Se mantienen seis intentos.
 El migrador y /listo comparten catálogo vigente, sin cuenta fija de versiones.
 Detalles actuales en [ENTREGA](ENTREGA.md). El texto siguiente conserva el
-registro histórico de los encargos anteriores.
+registro histórico de la implementación del núcleo.
 
 ---
 
-# Continuidad del núcleo — Encargo 04
+## Histórico: integración con la recepción HTTP
 
 La migración 001 y las operaciones de cola publicadas permanecen intactas.
 La nueva [capa HTTP](HTTP.md) adapta el sobre validado a registrar() y añade
@@ -18,12 +21,12 @@ La migración de desarrollo ahora se ejecuta explícitamente con db:migrate;
 las pruebas siguen usando esquemas efímeros. El rol API tiene SELECT/INSERT
 necesarios y carece de permisos de creación.
 
-El texto siguiente describe el núcleo verificado en el Encargo 03. Las referencias
+El texto siguiente describe el núcleo verificado antes de incorporar HTTP. Las referencias
 a HTTP futuro corresponden al alcance de aquella entrega, no al estado global actual.
 
 ---
 
-# Núcleo persistente — Encargo 03
+## Histórico: modelo inicial del núcleo y garantías
 
 El producto usa exclusivamente una cola propia PostgreSQL. Su interfaz TypeScript
 se exporta desde [src/index.ts](../src/index.ts); no arranca procesos ni carga .env,
@@ -80,7 +83,7 @@ el sexto consume el presupuesto. La recuperación conserva desconocido incluso
 al marcar agotado. Desconocido nunca significa que no haya ocurrido un efecto remoto.
 
 La recuperación es una primitiva que el futuro trabajador deberá invocar al arrancar
-y periódicamente. No hay demonio en este encargo: mientras nadie la invoca, una
+y periódicamente. En el alcance inicial no había demonio: mientras nadie la invoca, una
 reserva vencida puede seguir visible como en_proceso, pero ya no puede finalizarse.
 Una ejecución repetida no vuelve a consumir presupuesto ni cambia un terminal.
 
@@ -117,7 +120,7 @@ Véase [SELECT de PostgreSQL 18](https://www.postgresql.org/docs/18/sql-select.h
 La **reserva temporal** permanece guardada después del COMMIT y de liberar el bloqueo:
 autoriza ese intento durante 30 segundos, sin mantener una conexión ocupada durante
 el futuro envío. Cada reserva confirmada consume un intento, aunque el proceso
-muera antes de enviar. No se renueva en este encargo.
+muera antes de enviar. No se renueva durante el intento.
 
 La **protección frente a ejecución antigua** compara token aleatorio y número,
 estado en_proceso y vencimiento. finalizar primero adquiere el bloqueo y después
@@ -179,4 +182,4 @@ Costes asumidos: mantener migraciones, bloqueos, recuperación, política tempor
 índices, observabilidad futura y capacidad de almacenamiento sin purga.
 No hay mediciones de carga, alta disponibilidad, caída de PostgreSQL, protocolo
 HTTP, seguridad de endpoints, API de consulta ni idempotencia del receptor.
-El próximo encargo será recepción HTTP autenticada, sin iniciarlo aquí.
+El siguiente paso previsto entonces era la recepción HTTP autenticada.

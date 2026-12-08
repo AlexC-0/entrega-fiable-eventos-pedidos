@@ -1,13 +1,13 @@
 # Matriz de aceptación técnica V1 — completada dentro de alcance
 
-Encargo 07. Matriz contrastada con la implementación y los casos existentes, sin
+Matriz contrastada con la implementación y los casos existentes, sin
 discrepancia material identificada ni ampliación de producto. Base de cierre:
 [5dc65b4](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/5dc65b41ba612493a3a96252f7718ad2a7d5bf3b) y [CI 43425880532: success](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/43425880532).
 
-Fuentes: L = resultados locales históricos del Encargo 06 en STATUS;
+Fuentes: L = resultados locales históricos de consulta operativa y CI en STATUS;
 R = job 131887043716 y logs del run indicado, contrastados durante el cierre
 documental. L y R contienen 20 + 22 + 21 + 11 = 74 casos cada uno;
-no se suman como 148 casos distintos. D = contraste documental de este encargo,
+no se suman como 148 casos distintos. D = contraste documental del cierre técnico,
 sin nuevas ejecuciones de suites. Las comprobaciones funcionales de la tabla
 proceden de L/R; D comprueba su correspondencia con código/pruebas.
 Las referencias a casos corresponden al [catálogo de pruebas](../tests/README.md).

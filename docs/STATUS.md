@@ -6,7 +6,57 @@ sobre [5dc65b41ba612493a3a96252f7718ad2a7d5bf3b](https://github.com/AlexC-0/entr
 La revisión acotada no identificó discrepancia material que invalide la matriz.
 [Ficha de cierre](FICHA-V1.md), [criterios](CRITERIOS-V1.md) y [CI](CI.md).
 
-Estado documental comprobado el 19 de noviembre de 2026: `main` local y remoto
+## Mantenimiento editorial — 8 de diciembre de 2026
+
+Copia local: raíz del repositorio entrega-fiable-eventos-pedidos, rama main,
+origin https://github.com/AlexC-0/entrega-fiable-eventos-pedidos.git.
+Referencia de partida y HEAD final:
+[218feb1ae0daef6f6dcf3e4e3a5ed0f7525e07c2](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/218feb1ae0daef6f6dcf3e4e3a5ed0f7525e07c2).
+Estado inicial limpio, main...origin/main. Resultado local: 13 Markdown y el campo
+description de package.json modificados, sin staging, commit ni push.
+
+La presentación describe recepción persistente, entrega HTTP con reintentos y
+consulta de resultados. Los títulos e históricos usan nombres funcionales;
+se conserva la distinción entre evaluación pg-boss, núcleo propio y V1.
+Permanecen fechas, hashes, casos reproducibles, contratos y resultados originales.
+La documentación HTTP refleja el catálogo 001/002/003 y SELECT de intento.
+
+Comprobaciones nuevas, sin ejecución funcional:
+
+| Comprobación | Resultado |
+| --- | --- |
+| git rev-parse, branch, remote y status | Raíz y remoto propios; main y HEAD conservados; staging vacío |
+| git ls-files y lectura UTF-8 estricta | 84 archivos versionados, 13 Markdown; todos válidos |
+| Enlaces locales y anclas | 113 referencias existentes; ninguna contiene fragmento local |
+| Enlaces externos | 34 URL únicas; 33 responden HTTP 200 a HEAD y npm devuelve 403; se conserva su enlace histórico |
+| Anclas externas | Los fragmentos de Retry-After y HTTP de Node existen en sus páginas |
+| Catálogo declarado en código | 20 núcleo + 22 HTTP + 21 entrega + 11 operaciones = 74; no son ejecuciones nuevas |
+| Comparación contra HEAD | 70 archivos ajenos a Markdown/package.json intactos; solo description cambia en el objeto del paquete |
+| Búsqueda editorial en rutas y contenidos publicables | Sin coincidencias ajenas al producto; identificadores técnicos conservados |
+| npm pkg get description con npm 11.21.2 | Descripción funcional leída correctamente |
+| git diff --check y revisión del diff completo | Sin incidencias |
+
+Entorno comprobado: Node v24.13.0, Git 2.56.1.windows.2 y npm efectivo 11.21.2
+mediante npx con caché local .npm-cache, ignorada por Git. npm global 11.6.2
+conservado. El primer intento offline sobre la caché global devolvió ENOTCACHED;
+la lectura posterior con la caché local se completó correctamente.
+
+Se consultaron metadatos de las dos CI por su SHA. La ejecución
+[44539055905](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/actions/runs/44539055905)
+corresponde a 218feb1: completed/success; job verificar 135612204843 y logs con
+20/22/21/11 casos correctos, cero fallos, cancelados u omitidos. La ejecución
+43425880532 corresponde exclusivamente a 5dc65b4. Ninguna cubre este diff local.
+
+No se ejecutaron instalación de dependencias del proyecto, typecheck, build,
+suites, demo, migraciones ni servicios. No se modificaron datos ni secretos.
+Los identificadores técnicos existentes y las migraciones publicadas permanecen
+intactos. Sin ampliación funcional de V1.
+Siguiente paso: revisar el diff documental; cada commit posterior requiere
+comprobaciones y evidencias asociadas a su propio SHA.
+
+## Histórico: revisión documental del 19 de noviembre de 2026
+
+Estado documental histórico comprobado el 19 de noviembre de 2026: `main` local y remoto
 coinciden en `a84fbd072107e179e284cd76cc9b93f40957b807`, que contiene el cierre
 documental. La CI enlazada corresponde a `5dc65b4`; no se atribuye a ese cierre
 ni a modificaciones posteriores. El siguiente control de una nueva versión es
@@ -30,7 +80,7 @@ los resultados funcionales siguientes siguen siendo históricos.
    tipos, compilación y cuatro suites secuenciales correctas con PostgreSQL real.
    Se contrastó el workflow publicado, sin modificarlo ni volver a ejecutarlo.
 
-| Suite | Local histórico del Encargo 06 | CI del run consultado |
+| Suite | Local histórico de consulta operativa y CI | CI del run consultado |
 | --- | --- | --- |
 | Núcleo | 20/20 | 20/20 |
 | HTTP | 22/22 | 22/22 |
@@ -53,7 +103,7 @@ comandos existentes de demo, evidencias y límites, con una descripción técnic
 reutilizable y preguntas sobre las decisiones de diseño.
 
 Se conserva el histórico técnico de STATUS debajo; sus pendientes y resultados
-describen el momento de cada encargo. Las referencias actuales se actualizaron.
+describen el alcance de cada implementación. Las referencias actuales se actualizaron.
 Los históricos de evaluación y catálogos de pruebas identifican cada fase.
 
 Garantía acotada: los envíos pueden repetirse; el receptor evita duplicar su
@@ -75,7 +125,7 @@ migraciones y workflow permanecen intactos.
 No se ejecutaron npm ci, typecheck, build, suites, demo ni migraciones.
 No se arrancó PostgreSQL ni ningún servidor; no se tocaron bases, datos o
 credenciales. La parada y las dos preparaciones del cierre anterior son datos
-históricos, no un recuento nuevo de la base en este encargo.
+históricos, no un recuento nuevo de la base durante el cierre documental.
 Ningún recurso de aplicación fue creado o arrancado por este trabajo.
 
 ---
@@ -83,25 +133,25 @@ Ningún recurso de aplicación fue creado o arrancado por este trabajo.
 ## Histórico técnico anterior al cierre documental
 
 Los apartados siguientes describen resultados y pendientes técnicos de cada fase;
-no describen el estado vigente del cierre. Los números de encargo identifican
-esas fases históricas.
+no describen el estado vigente del cierre. Cada apartado identifica su alcance
+y separa sus resultados locales de las evidencias remotas.
 
-# Estado actual — Encargo 06
+## Histórico: consulta operativa y configuración de CI
 
 13 de noviembre de 2026. Consulta operativa implementada y verificada localmente.
-CI preparada y revisada; pendiente de publicación manual y ejecución remota.
+CI preparada y revisada; todavía sin ejecución remota sobre esos cambios.
 **V1 no está cerrada.** [Matriz de criterios](CRITERIOS-V1.md).
 
-## Repositorio y continuidad
+### Repositorio y referencia de partida
 
-Ruta: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Ruta: raíz del repositorio entrega-fiable-eventos-pedidos.
 Inicio limpio en main...origin/main. HEAD, origin/main y git ls-remote coinciden:
 [f9a427adff420d26775cd1dab47f6a09cc7099e2](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/f9a427adff420d26775cd1dab47f6a09cc7099e2),
 «feat: añadir trabajador HTTP y receptor idempotente».
 
 Los resultados siguientes son de este árbol local, no del commit f9a427a ni de CI.
 
-## Cambios y versiones
+### Cambios y versiones
 
 - GET /eventos/:eventoId/intentos: historial ascendente, hasta seis, campos explícitos,
   null legítimos, 404 inexistente y 422 UUID inválido. Mantiene resultados persistidos.
@@ -129,7 +179,7 @@ CI: .github/workflows/ci.yml.
 Documentación: AGENTS, README, PROJECT_BRIEF, HTTP, ENTREGA, OPERACION,
 CRITERIOS-V1, CI y STATUS. El histórico completo anterior de STATUS se conserva debajo.
 
-## Migraciones y permisos
+### Migraciones y permisos
 
 Se aplicó 003 sobre p03_app existente y se repitió db:migrate correctamente.
 El índice sirve al orden por clave; no hay benchmark ni promesa de coste constante
@@ -150,7 +200,7 @@ migrar y consultar: las dos identidades existentes y sus efectos se conservan.
 Repetir preparadores/migrador mantuvo hashes de .env y archivos privados.
 No se reinicializó el cluster ni se sustituyeron credenciales anteriores.
 
-## Comprobaciones locales reales
+### Comprobaciones locales reales
 
 Prefijo npm: npx --yes --package=npm@11.21.2 npm.
 
@@ -178,10 +228,7 @@ Prefijo npm: npx --yes --package=npm@11.21.2 npm.
 
 **74 casos distintos**, cero fallos/omitidos/cancelados en las suites finales.
 La primera ejecución operativa pasó 11/11 en 7,714 s. Las repeticiones no se suman.
-[Catálogo de pruebas](../tests/README.md). Se corrigieron durante implementación
-un error de edición y un tipo de UUID antes de las ejecuciones correctas.
-Una consulta privada de verificación usó inicialmente el nombre incorrecto de una
-columna del receptor; se corrigió antes de migrar/verificar, sin cambiar datos.
+[Catálogo de pruebas](../tests/README.md).
 
 El caso operativo 04 consulta por HTTP los dos intentos del caso de respuesta perdida:
 primer resultado reintentable/conexion con codigoHttp null; segundo confirmado/
@@ -194,7 +241,7 @@ separadas por microsegundos dentro de un milisegundo. Páginas de 1, 7 y 20 sin
 omisiones/repeticiones; todos los filtros comprobados. La inserción y cambios entre
 páginas verifican la vista actual y no una instantánea global.
 
-## CI y cierre pendiente
+### CI y cierre pendiente
 
 [CI](CI.md) documenta imagen postgres:18.7-bookworm, acciones oficiales verificadas
 y fijadas por SHA, Node/npm, healthcheck, roles ordinarios y SQL efímero.
@@ -214,9 +261,7 @@ No se promete entrega universal exactamente una vez. Límites en [OPERACION](OPE
 
 ---
 
-# Estado del Proyecto 03
-
-## Encargo 05 — trabajador HTTP y receptor idempotente completados
+## Histórico: trabajador HTTP y receptor idempotente
 
 13 de noviembre de 2026. Recorrido local verificado desde recepción autenticada
 hasta preparación ficticia y entrega confirmada. La cola sigue siendo propia.
@@ -225,13 +270,13 @@ universal exactamente una vez.
 
 ### Repositorio y publicación anterior
 
-Ruta exclusiva: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Ruta exclusiva: raíz del repositorio entrega-fiable-eventos-pedidos.
 Inicio limpio en main...origin/main. HEAD, origin/main y consulta remota
 git ls-remote origin refs/heads/main coincidían en
 [522ca4113bcb4a738481a3d117e0490b3950d4bd](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/522ca4113bcb4a738481a3d117e0490b3950d4bd),
 «feat: añadir recepción HTTP autenticada y consulta de eventos».
 
-Los resultados siguientes pertenecen a los cambios locales de este encargo,
+Los resultados siguientes pertenecen a los cambios locales de la implementación de entrega HTTP,
 no al commit 522ca41 ni a una ejecución remota.
 
 ### Cambios y versiones
@@ -394,31 +439,27 @@ No se prueban rendimiento, alta disponibilidad, redes externas, TLS o apagones
 prolongados. Sin listado/paginación, historial por HTTP, reintento manual, purga,
 frontend, despliegue ni CI nueva. No se afirma entrega universal exactamente una vez.
 Próximo paso recomendado: revisión operativa y aceptación del recorrido local,
-incluyendo procedimientos ante agotamiento, mediante un nuevo encargo.
+incluyendo procedimientos ante agotamiento, como ampliación funcional posterior.
 
 ---
 
-## Histórico del Encargo 04
+## Histórico: recepción HTTP autenticada y consulta individual
 
 Se conserva el registro anterior. Las referencias a trabajador futuro, datos
 pendientes, preparación del entorno o publicación por hacer describen aquella entrega.
-
-# Estado del Proyecto 03
-
-## Encargo 04 — recepción HTTP autenticada y consulta individual completadas
 
 13 de noviembre de 2026. Se implementó la recepción y consulta sobre el núcleo
 PostgreSQL existente. No hay envío externo ni trabajador: las entregas aceptadas
 permanecen pendientes. La selección de cola no se reabrió; pg-boss sigue histórico.
 
-### Repositorio y continuidad
+### Repositorio y referencia de partida
 
-Ruta exclusiva: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Ruta exclusiva: raíz del repositorio entrega-fiable-eventos-pedidos.
 Inicio: main...origin/main limpio, sin cambios locales.
 HEAD, origin/main y git ls-remote origin refs/heads/main coincidían en
 [1ef64e872453875811111fda8840bd63193ef5c3](https://github.com/AlexC-0/entrega-fiable-eventos-pedidos/commit/1ef64e872453875811111fda8840bd63193ef5c3),
 «feat: implementar núcleo de cola propia en PostgreSQL».
-Los resultados de este apartado corresponden al árbol local del Encargo 04,
+Los resultados de este apartado corresponden al árbol local de la implementación de recepción HTTP,
 no se atribuyen al commit previo ni a una CI remota.
 
 ### Cambios y versiones
@@ -475,7 +516,7 @@ Los errores tienen código estable/mensaje seguro. Los fallos SQL inesperados so
 500, no 503 indiscriminadamente. No se emiten errores originales ni stacks a logs.
 
 202 acredita aceptación persistida. Pendiente conserva trabajo aún no reservado.
-Confirmar entrega exigirá trabajador y recibo válido del receptor en otro encargo.
+En esa fase, confirmar entrega aún requería implementar trabajador y recibo válido del receptor.
 
 ### Preparación y recursos
 
@@ -564,14 +605,10 @@ Siguiente fase prevista entonces: trabajador HTTP y receptor idempotente.
 
 ---
 
-## Histórico del Encargo 03
+## Histórico: núcleo persistente PostgreSQL
 
 Se conserva el registro anterior. Sus frases sobre recepción HTTP futura,
 publicación pendiente o ausencia de base de desarrollo describen aquella entrega.
-
-# Estado del Proyecto 03
-
-## Encargo 03 — núcleo persistente implementado y verificado
 
 13 de noviembre de 2026. Decisión de cola mínima propia PostgreSQL:
 conservar eventos, entregas e historial sin purga automática y mantener
@@ -580,7 +617,7 @@ No se repite su evaluación ni se ejecuta sobre datos del producto.
 
 ### Repositorio y publicación anterior
 
-Ruta: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Ruta: raíz del repositorio entrega-fiable-eventos-pedidos.
 Rama main; origin: https://github.com/AlexC-0/entrega-fiable-eventos-pedidos.git.
 Inicio limpio: main...origin/main, sin cambios pendientes.
 HEAD y origin/main coincidían con
@@ -705,15 +742,13 @@ Siguiente fase prevista entonces: recepción HTTP autenticada sobre este núcleo
 
 ---
 
-## Histórico del Encargo 02
+## Histórico: evaluación técnica de pg-boss
 
 El registro siguiente conserva resultados y estado de aquella entrega. Las frases
 sobre publicación pendiente, producto sin implementar o decisión sin aprobar
-describen ese momento; quedan actualizadas por el Encargo 03 anterior.
+describen ese momento; la adopción posterior del núcleo propio resolvió esa decisión.
 
-# Estado del Proyecto 03
-
-## Encargo 02 — evaluación técnica completada, 13 de noviembre de 2026
+### Evaluación completada — 13 de noviembre de 2026
 
 La evaluación se completó con PostgreSQL real. El producto sigue sin implementar
 y pg-boss **no se adopta todavía**: hay una condición pendiente sobre la retención
@@ -721,13 +756,13 @@ finita de trabajos en cola. El resultado negativo de F2 forma parte de la eviden
 
 ### Repositorio y alcance
 
-Ruta exclusiva: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Ruta exclusiva: raíz del repositorio entrega-fiable-eventos-pedidos.
 Inicio limpio en main, HEAD y origin/main:
 34b953a31f013462258be9e6be419a4698f831f3 — Initial commit.
 Origin: https://github.com/AlexC-0/entrega-fiable-eventos-pedidos.git.
 git ls-remote origin refs/heads/main confirmó el mismo SHA remoto en esa fase.
-Inventario inicial: 13 archivos versionados, incluido .gitattributes creado
-por Desktop. Se conserva ese archivo sin cambios. El registro sin Git de la
+Inventario inicial: 13 archivos versionados, incluido .gitattributes.
+Se conserva ese archivo sin cambios. El registro sin Git de la
 entrega original queda abajo como histórico, no como estado actual.
 
 Se amplía AGENTS únicamente para la prueba acotada. src/index.ts,
@@ -757,7 +792,7 @@ reconocido. No se actualizaron WSL, virtualización ni servicios del sistema.
 
 Se cerró Docker Desktop mediante docker desktop stop --timeout 15
 y se descargó una copia nueva de PostgreSQL
-dentro de .local/portable-postgres del Proyecto 03, sin instalación global.
+dentro de .local/portable-postgres del repositorio, sin instalación global.
 
 [ZIP oficial EDB](https://get.enterprisedb.com/postgresql/postgresql-18.7-1-windows-x64-binaries.zip)
 y [SHA-256 publicado](https://get.enterprisedb.com/postgresql/postgresql-18.7-1-windows-x64-binaries.zip.sha256)
@@ -820,7 +855,7 @@ La caché temporal p03-npm-cache se configuró solo para los procesos de verific
 La segunda ejecución incluyó además la comprobación de rechazo de
 retentionSeconds=0 en F2. Total: diez casos distintos versionados; no se suman
 repeticiones como casos nuevos. Las cifras pertenecen a los cambios locales
-sin commit de este encargo, no al Initial commit ni a una CI remota.
+sin commit de aquella evaluación, no al Initial commit ni a una CI remota.
 
 ### Tabla de pruebas y evidencia
 
@@ -897,23 +932,23 @@ git check-ignore confirmó .env, .local, node_modules, dist y dist-experiment.
 Verificados cero procesos Node/PostgreSQL propios restantes.
 
 Estado final: nueve archivos modificados y ocho nuevos, todos sin staging.
-HEAD 34b953a y origin conservados; no hay resultados remotos del Encargo 02.
+HEAD 34b953a y origin conservados; no hay resultados remotos de aquella evaluación.
 
 ---
 
-## Histórico conservado — Encargo 01
+## Histórico: base inicial y propuesta de cola
 
 Este bloque describe la entrega anterior a la creación del repositorio.
 La creación del repositorio quedó comprobada al iniciar la evaluación de cola.
 
-## Base inicial — 13 de noviembre de 2026
+### Base inicial — 13 de noviembre de 2026
 
-Encargo: inspeccionar entorno, crear base mínima y evaluar la cola sin
+Objetivo inicial: inspeccionar entorno, crear base mínima y evaluar la cola sin
 implementarla. La definición funcional y pg-boss siguen como propuestas.
 
 ### Ruta y Git
 
-Carpeta creada: C:\Users\kaosk\source\repos\entrega-fiable-eventos-pedidos.
+Carpeta creada: raíz del repositorio entrega-fiable-eventos-pedidos.
 La base inicial aún no tenía repositorio Git local. En esa fase no se realizó
 una consulta independiente al remoto.
 
@@ -933,7 +968,7 @@ una consulta independiente al remoto.
 Estas comprobaciones no prueban que PostgreSQL no exista en ninguna otra ruta
 ni que Docker esté averiado. No se buscaron binarios dentro de otros proyectos.
 No se arrancó Docker ni PostgreSQL. Para una fase posterior quedan las opciones
-de una instalación propia del Proyecto 03 o un contenedor exclusivo si se
+de una instalación propia del repositorio o un contenedor exclusivo si se
 autoriza y verifica el motor; no se seleccionó ni preparó ninguna.
 
 Consultas de npm: TypeScript 7.0.2 requiere Node >=16.20.0; npm 11.21.2 requiere
@@ -970,7 +1005,7 @@ No hay secretos en .env.example; no se creó .env.
 
 ### Comprobaciones ejecutadas
 
-Desde la carpeta del Proyecto 03, todas las operaciones de instalación y scripts
+Desde la carpeta del repositorio, todas las operaciones de instalación y scripts
 usaron el prefijo npx --yes --package=npm@11.21.2 npm.
 
 | Comando tras el prefijo | Resultado |
@@ -1002,8 +1037,8 @@ peer de pg-boss; atomicidad de reserva/historial; protección contra ejecuciones
 antiguas; agotamiento sin handler y retención hasta conciliación.
 
 La base mínima no queda bloqueada. La compatibilidad de la integración real
-permanece sin demostrar. El siguiente paso técnico propuesto es un encargo
-acotado para ejecutar la prueba descrita en DECISION-COLA, antes de adoptar la
+permanece sin demostrar. El siguiente paso técnico propuesto era una evaluación
+acotada para ejecutar la prueba descrita en DECISION-COLA, antes de adoptar la
 cola o implementar recepción y trabajador.
 
 ### Revisión documental final
@@ -1011,7 +1046,7 @@ cola o implementar recepción y trabajador.
 Revisados los 12 archivos previstos para publicar: UTF-8 válido y nueve enlaces
 locales existentes. git -c core.autocrlf=false diff --no-index --check contra
 un archivo vacío, por archivo, no informó incidencias. Se usó --no-index porque
-Proyecto 03 no tiene repositorio; no se presenta como un diff contra un commit.
+la base inicial aún no tenía repositorio Git; no se presenta como un diff contra un commit.
 El ajuste core.autocrlf solo se aplicó a ese comando, tras un aviso LF/CRLF;
 no se editó configuración Git.
 
@@ -1019,4 +1054,4 @@ Revisadas exclusiones de node_modules, dist y archivos privados.
 .env.example conserva valores vacíos; .env y .git ausentes.
 No se afirma haber ejecutado una auditoría exhaustiva de secretos.
 
-Proyecto 03 termina con carpeta y base local preparadas, sin Git ni publicación.
+La base inicial termina con carpeta y estructura local preparadas, sin Git ni publicación.

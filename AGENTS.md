@@ -1,9 +1,9 @@
-# Instrucciones de mantenimiento — Proyecto 03
+# Instrucciones de mantenimiento — eventos de pedidos
 
 ## Contexto y alcance vigente
 
 Trabaja exclusivamente en `entrega-fiable-eventos-pedidos`.
-No inspecciones, modifiques, copies ni integres los proyectos anteriores.
+No inspecciones, modifiques, copies ni integres otros proyectos.
 Antes de modificar, confirma ruta, raíz Git, rama, remotos y
 `git status --short --branch`. Conserva cualquier cambio preexistente, incluido staging.
 Lee README.md, docs/PROJECT_BRIEF.md, docs/DECISION-COLA.md y docs/STATUS.md.
@@ -21,10 +21,11 @@ se contrastó mediante metadatos, job y logs; los resultados locales son histór
 No atribuir esa ejecución a commits posteriores.
 
 El mantenimiento vigente es exclusivamente documental, sin reabrir V1.
+El alcance incluye Markdown y el campo description de package.json.
 Leer también docs/CRITERIOS-V1.md, docs/CI.md, docs/OPERACION.md y docs/FICHA-V1.md.
 No cambiar código, pruebas, dependencias, lockfile, migraciones, CI, configuración
 ni datos. No arrancar PostgreSQL o servidores ni repetir suites para este cierre.
-Las garantías técnicas siguientes se conservan para futuros encargos explícitos;
+Las garantías técnicas siguientes se conservan para futuros cambios funcionales explícitos;
 no amplían el alcance documental actual.
 Mantener históricos como históricos, distinguir resultados registrados y
 comprobaciones nuevas, y revisar coherencia, enlaces, cifras y diff --check.

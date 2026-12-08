@@ -1,7 +1,7 @@
-# Consulta operativa — Encargo 06
+# Contrato HTTP: recepción, consulta e historial
 
 Se conserva el contrato de recepción y consulta individual descrito más abajo.
-Los dos endpoints nuevos exigen CONSULTA_TOKEN: 401 ausente/desconocido,
+Los endpoints de listado e historial exigen CONSULTA_TOKEN: 401 ausente/desconocido,
 403 token de recepción, autenticación antes de validar, Cache-Control: no-store.
 No recuperan reservas ni cambian estados o contadores.
 
@@ -84,21 +84,21 @@ No se conceden UPDATE de entrega, INSERT/UPDATE de intento, DDL o superusuario.
 SELECT devuelve 503/persistencia_no_preparada. No concede permisos al arrancar.
 
 Ejemplos seguros y procedimientos: [OPERACION](OPERACION.md).
-La documentación siguiente conserva el contexto de los Encargos 04/05; las
+La documentación siguiente conserva el contexto histórico de recepción y entrega; las
 referencias a una migración o a dos se sustituyen por el catálogo vigente indicado arriba.
 
 ---
 
-# Continuidad de la API — Encargo 05
+## Histórico: incorporación del trabajador y receptor
 
 El contrato de recepción/consulta se conserva. /listo valida ahora el catálogo
 vigente de migraciones 001 y 002. El trabajador y receptor independientes están
 implementados según [ENTREGA](ENTREGA.md); los apartados de preparación y límites
-del Encargo 04 que siguen conservan el contexto de esa entrega.
+de la recepción inicial que siguen conservan el contexto de esa implementación.
 
 ---
 
-# Recepción y consulta HTTP — Encargo 04
+## Recepción y consulta individual
 
 La aplicación se crea en [app.ts](../src/http/app.ts); el arranque y cierre están
 en [runtime.ts](../src/server/runtime.ts) y [main.ts](../src/server/main.ts).
@@ -197,7 +197,7 @@ UUID inválido: 422; válido inexistente: 404. Autenticación previa a validarlo
 **202 significa aceptación persistida**, no entrega al destinatario.
 **Pendiente** significa que existe trabajo guardado y aún no se ha reservado.
 **Entregado** exige un envío y confirmación válida del receptor, implementados
-en el [Encargo 05](ENTREGA.md). La pérdida de la respuesta tras COMMIT se resuelve
+en el [trabajador y receptor](ENTREGA.md). La pérdida de la respuesta tras COMMIT se resuelve
 repitiendo la misma identidad, no inventando otra confirmación.
 
 ## Salud, disponibilidad y errores
@@ -261,11 +261,11 @@ No reinicializa cluster, no cambia p03_prueba ni p03_preparacion y no toca datos
 Una colisión con recursos ajenos o configuración privada distinta se rechaza.
 
 db:migrate comprueba URLs exactas, base, rol y propiedad del esquema.
-Aplica/verifica la migración 001 publicada **sin modificar su SQL**.
-No fue necesaria otra versión de esquema. Concede al rol API USAGE del esquema,
-SELECT sobre evento/entrega/migracion e INSERT sobre evento/entrega.
+Aplica/verifica el catálogo vigente 001/002/003 **sin modificar las migraciones publicadas**.
+Concede al rol API USAGE del esquema, SELECT sobre evento/entrega/intento/migracion
+e INSERT sobre evento/entrega.
 La API no es propietaria, no tiene superusuario, CREATEDB, CREATEROLE ni CREATE
-en la base, public o p03_app. Tampoco necesita UPDATE/DELETE ni operar intentos.
+en la base, public o p03_app. Tampoco necesita UPDATE/DELETE ni permisos para reservar o finalizar intentos.
 
 El servidor mantiene límites de conexión/consulta y cierra HTTP antes del pool
 al recibir SIGINT/SIGTERM. Deja hasta seis segundos para solicitudes abiertas antes
@@ -285,10 +285,11 @@ Las pruebas usan credenciales efímeras, esquemas nuevos y rol de pruebas propio
 cierran hijos, HTTP y pools antes de limpiar únicamente el esquema creado.
 Sin base fallan explícitamente, sin skip. Resultados en [STATUS](STATUS.md).
 
-No hay trabajador, destinatario, historial de intentos por HTTP, listado/paginación,
-purga, reintento manual, frontend, TLS/despliegue o CI nueva.
-No se afirma idempotencia del efecto remoto ni entrega exactamente una vez.
-Próximo encargo: trabajador HTTP y receptor idempotente.
+Límite histórico de la recepción inicial: no incluía trabajador, destinatario,
+historial de intentos por HTTP, listado/paginación ni CI. Esas capacidades están
+documentadas actualmente arriba y en [ENTREGA](ENTREGA.md) y [CI](CI.md).
+V1 sigue sin purga, reintento manual, frontend o TLS/despliegue.
+No se promete entrega universal exactamente una vez.
 
 Referencias contrastadas: [API Express 5](https://expressjs.com/en/5x/api/),
 [parser JSON y opciones de límite/inflate](https://expressjs.com/en/resources/middleware/body-parser/).
